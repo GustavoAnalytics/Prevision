@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universidade Prevision | Grupo MNGT</title>
+<style>
+:root{
+  --bg:#f4f6fb;--surface:#fff;--soft:#f8f9fc;--text:#141627;--muted:#667085;
+  --primary:#5137e8;--primary2:#2f80ed;--dark:#111426;--accent:#7c5cff;
+  --success:#16a36a;--warning:#e89019;--danger:#d92d4c;--border:#dde1ec;
+  --shadow:0 18px 48px rgba(28,31,68,.10);--sidebar:292px;--radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--text);background:
+radial-gradient(circle at 8% 0%,rgba(81,55,232,.13),transparent 28%),
+radial-gradient(circle at 92% 5%,rgba(47,128,237,.10),transparent 28%),var(--bg);min-height:100vh}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:linear-gradient(180deg,#15152b,#201b4d 55%,#111426);color:#fff;padding:20px 16px;overflow:auto;z-index:30;box-shadow:10px 0 34px rgba(15,16,40,.23)}
+.brand{padding:4px 7px 18px;border-bottom:1px solid rgba(255,255,255,.12)}
+.brand-logo{display:flex;align-items:center;gap:12px}
+.brand-symbol{width:50px;height:50px;border-radius:16px;background:linear-gradient(145deg,#6d58ff,#2d91ff);position:relative;box-shadow:0 12px 28px rgba(75,71,255,.35)}
+.brand-symbol:before,.brand-symbol:after{content:"";position:absolute;background:#fff;border-radius:5px;transform:skewY(-28deg)}
+.brand-symbol:before{width:15px;height:31px;left:12px;top:9px}
+.brand-symbol:after{width:15px;height:31px;right:12px;bottom:9px;opacity:.72}
+.brand h1{font-size:17px;line-height:1.15}
+.brand p{font-size:10px;color:#c8c8df;text-transform:uppercase;letter-spacing:.13em;margin-top:4px}
+.side-progress{margin:16px 4px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.06)}
+.side-progress-top{display:flex;justify-content:space-between;gap:10px;font-size:12px}
+.progress-track{height:8px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;margin-top:10px}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#7b61ff,#38a0ff);transition:.3s}
+.menu-title{margin:18px 8px 8px;color:#9998bd;font-size:10px;text-transform:uppercase;letter-spacing:.15em}
+.menu a{display:flex;align-items:center;gap:10px;color:#e4e4f1;text-decoration:none;padding:11px 12px;border-radius:12px;font-size:13px;margin:3px 0;transition:.18s}
+.menu a:hover,.menu a.active{background:linear-gradient(90deg,rgba(123,97,255,.95),rgba(47,128,237,.82));transform:translateX(3px)}
+.side-card{margin:18px 4px 0;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)}
+.side-card b{font-size:12px}
+.side-card p{font-size:11px;color:#c7c6dc;line-height:1.5;margin-top:7px}
+.main{margin-left:var(--sidebar);width:calc(100% - var(--sidebar));padding:22px 28px 40px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+.topbar small{display:block;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.09em}
+.topbar h2{font-size:24px;margin-top:3px}
+.top-actions{display:flex;gap:9px;flex-wrap:wrap}
+.primary,.ghost{border:none;border-radius:12px;padding:11px 15px;font-weight:900;transition:.18s}
+.primary{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;box-shadow:0 10px 20px rgba(81,55,232,.2)}
+.ghost{background:#fff;color:var(--text);border:1px solid var(--border)}
+.primary:hover,.ghost:hover{transform:translateY(-2px)}
+.small{padding:9px 11px;font-size:12px}
+.hero{display:grid;grid-template-columns:1.4fr .75fr;gap:22px;background:linear-gradient(135deg,#fff,#faf9ff);border:1px solid var(--border);border-radius:28px;padding:30px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:440px;height:440px;border-radius:50%;right:-230px;top:-220px;background:radial-gradient(circle,rgba(92,69,241,.22),transparent 66%)}
+.hero>*{position:relative;z-index:1}
+.eyebrow{display:inline-flex;padding:7px 11px;border-radius:999px;background:#efedff;border:1px solid #d9d3ff;color:#4f3bd3;font-size:11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,4vw,56px);line-height:1.03;letter-spacing:-.045em;margin:14px 0 12px}
+.hero h1 span{background:linear-gradient(90deg,var(--primary),var(--primary2));-webkit-background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:15px;line-height:1.68;max-width:850px}
+.hero-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hero-panel{padding:18px;border-radius:20px;background:rgba(255,255,255,.74);border:1px solid var(--border);backdrop-filter:blur(5px)}
+.hero-panel h3{font-size:15px;margin-bottom:12px}
+.hero-flow{display:grid;gap:8px}
+.hero-flow div{display:flex;gap:9px;align-items:flex-start;padding:9px;border-radius:12px;background:#fff;border:1px solid #ececf5}
+.hero-flow b{color:var(--primary);font-size:12px}
+.hero-flow span{font-size:11px;color:var(--muted);line-height:1.4}
+.section{margin-top:26px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:14px}
+.section-head h2{font-size:23px}
+.section-head p{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.metric{background:#fff;border:1px solid var(--border);border-radius:18px;padding:17px;box-shadow:var(--shadow)}
+.metric-icon{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:#eeecff;color:var(--primary);margin-bottom:10px}
+.metric b{display:block;font-size:25px}
+.metric span{font-size:11px;color:var(--muted)}
+.journey{display:flex;gap:11px;overflow-x:auto;padding:5px 2px 15px}
+.journey-card{min-width:180px;text-align:left;border:1px solid var(--border);border-radius:18px;background:#fff;padding:14px;box-shadow:0 10px 24px rgba(25,28,70,.06);position:relative;transition:.18s}
+.journey-card:hover{transform:translateY(-3px);border-color:#8775f7}
+.journey-card:after{content:"→";position:absolute;right:-10px;top:43%;color:var(--primary);font-weight:900}
+.journey-card:last-child:after{display:none}
+.journey-card b{font-size:11px;color:var(--primary)}
+.journey-card strong{display:block;font-size:13px;margin:6px 0}
+.journey-card span{font-size:11px;color:var(--muted);line-height:1.4}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;padding:14px;background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);margin-bottom:16px}
+.search{flex:1;min-width:250px;padding:11px 13px;border-radius:11px;border:1px solid var(--border);background:var(--soft);outline:none}
+.search:focus{border-color:#8c7afb;box-shadow:0 0 0 3px rgba(108,86,240,.10)}
+.filter-chip{border:1px solid var(--border);background:#fff;color:var(--muted);padding:9px 11px;border-radius:999px;font-size:11px;font-weight:900}
+.filter-chip.active,.filter-chip:hover{background:var(--dark);color:#fff}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:15px}
+.course-card{background:#fff;border:1px solid var(--border);border-radius:21px;padding:18px;box-shadow:var(--shadow);transition:.2s;position:relative;overflow:hidden}
+.course-card:before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,var(--primary),var(--primary2))}
+.course-card:hover{transform:translateY(-4px);border-color:#9c8df8}
+.course-top{display:flex;justify-content:space-between;align-items:center}
+.course-icon{width:47px;height:47px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#1e2140,#4a3fc0);font-size:21px}
+.status-pill{font-size:10px;font-weight:900;border-radius:999px;padding:6px 8px;background:#f1f2f6;color:#6e7483}
+.status-pill.done{background:#e8f8f1;color:#087947}
+.module-number{display:block;font-size:10px;color:var(--primary);font-weight:900;letter-spacing:.12em;margin-top:14px}
+.course-card h3{font-size:17px;margin:7px 0}
+.course-card p{font-size:12.5px;color:var(--muted);line-height:1.55;min-height:58px}
+.course-tags{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0}
+.course-tags span{font-size:10px;color:#616779;border:1px solid var(--border);border-radius:999px;padding:5px 7px}
+.course-actions{display:flex;gap:7px;flex-wrap:wrap}
+.flow-board{background:#fff;border:1px solid var(--border);border-radius:22px;padding:18px;box-shadow:var(--shadow);overflow:auto}
+.flow-row{display:flex;align-items:center;gap:11px;min-width:1050px}
+.flow-node{min-width:135px;padding:13px;border:1px solid var(--border);background:var(--soft);border-radius:14px;text-align:center;font-size:11px;font-weight:800;position:relative}
+.flow-node:after{content:"→";position:absolute;right:-14px;color:var(--primary)}
+.flow-node:last-child:after{display:none}
+.flow-node.special{background:#efedff;color:#4e3ad5;border-color:#cfc7ff}
+.matrix-wrap{background:#fff;border:1px solid var(--border);border-radius:20px;overflow:auto;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:900px}
+th,td{padding:13px 14px;border-bottom:1px solid var(--border);text-align:left;font-size:12px;line-height:1.45}
+th{background:#181a33;color:#fff;text-transform:uppercase;letter-spacing:.07em;font-size:10px}
+tbody tr:hover td{background:#f7f6ff}
+.footer{margin-top:28px;padding-top:15px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:11px}
+.modal{position:fixed;inset:0;background:rgba(10,10,27,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:80}
+.modal.open{display:flex}
+.modal-box{width:min(1050px,96vw);max-height:93vh;overflow:auto;background:var(--bg);border-radius:25px;box-shadow:0 25px 90px rgba(0,0,0,.42)}
+.modal-head{position:sticky;top:0;display:flex;justify-content:flex-end;padding:10px 12px;z-index:3;background:rgba(244,246,251,.92);backdrop-filter:blur(7px)}
+.close{width:38px;height:38px;border:1px solid var(--border);background:#fff;border-radius:50%;font-size:18px}
+.module-detail{padding:0 22px 24px}
+.detail-banner{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:linear-gradient(135deg,#171831,#4435ba);color:#fff;border-radius:21px;padding:22px}
+.detail-icon{width:60px;height:60px;border-radius:18px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:27px}
+.detail-banner h2{font-size:26px;margin:5px 0}
+.detail-banner p{font-size:12px;color:#deddf2;line-height:1.5}
+.detail-meta{text-align:right}
+.detail-meta b{display:block;font-size:16px}
+.detail-meta span{font-size:10px;color:#d6d5ea}
+.path-box{margin:15px 0;display:flex;gap:13px;align-items:center;padding:14px 16px;border-radius:15px;background:#eceaff;border:1px solid #d0caff}
+.path-box span{font-size:9px;font-weight:900;letter-spacing:.12em;color:#5944da}
+.path-box strong{font-size:13px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:#fff;border:1px solid var(--border);border-radius:18px;padding:17px;box-shadow:0 10px 28px rgba(31,33,71,.06)}
+.panel.full{margin-top:14px}
+.panel h3{font-size:16px;margin-bottom:9px}
+.panel p{font-size:12.5px;color:var(--muted);line-height:1.55}
+.video-placeholder{height:170px;border-radius:14px;background:#14162b;color:#fff;display:grid;place-items:center;text-align:center;padding:20px}
+.play-button{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);margin:auto}
+.video-placeholder p{color:#fff;margin-top:8px}
+.video-placeholder small{color:#aeb1c8}
+.steps-list{display:grid;gap:10px}
+.step-item{display:grid;grid-template-columns:36px 1fr;gap:11px;padding:12px;border:1px solid var(--border);border-radius:14px;background:#fbfbfe}
+.step-num{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;display:grid;place-items:center;font-weight:900}
+.step-item h4{font-size:13px;margin-bottom:3px}
+.step-item p{font-size:12px;color:var(--muted);line-height:1.45}
+.attention{margin-top:14px;padding:15px;border-radius:15px;background:#fff6e6;border:1px solid #f5d49e;color:#8a5513;font-size:12.5px;line-height:1.5}
+.panel-head{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.check-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
+.check-item{display:flex;gap:8px;align-items:center;padding:10px;border:1px solid var(--border);border-radius:12px;font-size:12px;background:var(--soft)}
+.check-item input{accent-color:var(--primary)}
+.evidence-row{display:grid;grid-template-columns:.7fr 1.3fr;gap:12px;margin-top:12px}
+.evidence-row input,.evidence-row textarea{width:100%;border:1px solid var(--border);border-radius:12px;padding:11px;background:var(--soft)}
+.evidence-row textarea{min-height:95px;resize:vertical}
+.file-list{font-size:11px;color:var(--muted);margin-top:8px}
+.detail-footer{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.toast{position:fixed;right:20px;bottom:20px;background:#171831;color:#fff;padding:13px 17px;border-radius:13px;opacity:0;transform:translateY(15px);transition:.25s;z-index:100}
+.toast.show{opacity:1;transform:none}
+.mobile-btn{display:none}
+@media(max-width:1100px){.metrics{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}}
+@media(max-width:900px){.sidebar{transform:translateX(-100%);transition:.24s}.sidebar.open{transform:none}.main{margin-left:0;width:100%;padding:16px}.mobile-btn{display:block;position:fixed;right:14px;bottom:14px;z-index:55;border:0;border-radius:999px;background:var(--primary);color:#fff;padding:12px 14px;font-weight:900}}
+@media(max-width:650px){.topbar,.section-head,.footer{display:block}.top-actions{margin-top:10px}.metrics,.detail-grid,.check-grid,.evidence-row{grid-template-columns:1fr}.hero{padding:20px}.detail-banner{grid-template-columns:1fr}.detail-meta{text-align:left}}
+@media print{.sidebar,.mobile-btn,.top-actions,.toolbar,.course-actions{display:none!important}.main{margin:0;width:100%;padding:0}.hero,.metric,.course-card,.panel{box-shadow:none}}
+</style>
+</head>
+<body>
+<button class="mobile-btn" onclick="toggleSidebar()">☰ Menu</button>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-logo">
+      <div class="brand-symbol"></div>
+      <div><h1>Universidade Prevision</h1><p>Grupo MNGT • Engenharia</p></div>
+    </div>
+  </div>
+  <div class="side-progress">
+    <div class="side-progress-top"><span>Progresso da trilha</span><b id="sidePercent">0%</b></div>
+    <div class="progress-track"><div class="progress-bar" id="sideBar"></div></div>
+  </div>
+  <div class="menu">
+    <div class="menu-title">Navegação</div>
+    <a href="#inicio" class="active">🏠 Visão geral</a>
+    <a href="#jornada">🧭 Jornada de implantação</a>
+    <a href="#treinamentos">🎓 Treinamentos</a>
+    <a href="#fluxo">🔗 Fluxo integrado</a>
+    <a href="#governanca">🛡️ Governança</a>
+    <a href="#rotina">📅 Rotina operacional</a>
+    <div class="menu-title">Acesso rápido</div>
+    <a href="#treinamentos" onclick="presetFilter('planejamento')">📊 Planejamento</a>
+    <a href="#treinamentos" onclick="presetFilter('qualidade')">✅ Qualidade e FVS</a>
+    <a href="#treinamentos" onclick="presetFilter('contratos')">📑 Contratos</a>
+    <a href="#treinamentos" onclick="presetFilter('medicoes')">📏 Medições</a>
+    <a href="#treinamentos" onclick="presetFilter('custos')">💰 Custos</a>
+  </div>
+  <div class="side-card"><b>Base de treinamento</b><p>Utilize primeiro em ambiente de teste. Valide cada etapa antes de replicar na obra em produção.</p></div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <div><small>Portal oficial de capacitação</small><h2>Implantação completa de obra no Prevision</h2></div>
+    <div class="top-actions">
+      <button class="ghost" onclick="window.print()">🖨️ Imprimir guia</button>
+      <button class="primary" onclick="resetAll()">↺ Reiniciar progresso</button>
+    </div>
+  </div>
+
+  <section class="hero" id="inicio">
+    <div>
+      <span class="eyebrow">Planejamento • Qualidade • Contratos • Custos</span>
+      <h1>Configure uma obra do início ao <span>acompanhamento executivo</span></h1>
+      <p>Uma base de treinamento completa para orientar usuários na criação do projeto, calendário, lotes, macrofluxo, orçamento, FVS, contratos, medições, custos e dashboards do Prevision.</p>
+      <div class="hero-buttons">
+        <a href="#treinamentos" class="primary" style="text-decoration:none">Começar treinamento</a>
+        <a href="#jornada" class="ghost" style="text-decoration:none">Ver jornada completa</a>
+      </div>
+    </div>
+    <aside class="hero-panel">
+      <h3>Sequência obrigatória de implantação</h3>
+      <div class="hero-flow">
+        <div><b>01–04</b><span>Projeto, usuários, calendário e lotes.</span></div>
+        <div><b>05–07</b><span>Macrofluxo, cronograma e orçamento.</span></div>
+        <div><b>08–10</b><span>Execução, FVS e contratos.</span></div>
+        <div><b>11–12</b><span>Medições, custos e gestão.</span></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="section">
+    <div class="metrics">
+      <div class="metric"><div class="metric-icon">🎓</div><b>15</b><span>Módulos completos</span></div>
+      <div class="metric"><div class="metric-icon">🧭</div><b>12</b><span>Etapas da jornada</span></div>
+      <div class="metric"><div class="metric-icon">✅</div><b id="completedCount">0</b><span>Módulos concluídos</span></div>
+      <div class="metric"><div class="metric-icon">📈</div><b id="mainPercent">0%</b><span>Progresso geral</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="jornada">
+    <div class="section-head"><div><h2>Jornada completa de implantação</h2><p>Siga a sequência para evitar retrabalho e vínculos inconsistentes.</p></div></div>
+    <div class="journey"><button class="journey-card" onclick="scrollToModule(0)"><b>01</b><strong>Criar projeto</strong><span>Cadastrar e selecionar a obra</span></button><button class="journey-card" onclick="scrollToModule(1)"><b>02</b><strong>Configurar acessos</strong><span>Convidar usuários e definir perfis</span></button><button class="journey-card" onclick="scrollToModule(2)"><b>03</b><strong>Montar calendário</strong><span>Dias úteis, feriados e recessos</span></button><button class="journey-card" onclick="scrollToModule(3)"><b>04</b><strong>Criar lotes</strong><span>Locais, grupos e sequência executiva</span></button><button class="journey-card" onclick="scrollToModule(4)"><b>05</b><strong>Criar macrofluxo</strong><span>Redes, pacotes, serviços e dependências</span></button><button class="journey-card" onclick="scrollToModule(5)"><b>06</b><strong>Lançar cronograma</strong><span>Aplicar aos lotes e salvar linha de base</span></button><button class="journey-card" onclick="scrollToModule(6)"><b>07</b><strong>Vincular orçamento</strong><span>Custos associados aos serviços</span></button><button class="journey-card" onclick="scrollToModule(7)"><b>08</b><strong>Preparar execução</strong><span>Responsáveis, recursos e restrições</span></button><button class="journey-card" onclick="scrollToModule(8)"><b>09</b><strong>Integrar qualidade</strong><span>Mobuss, serviços e FVS</span></button><button class="journey-card" onclick="scrollToModule(9)"><b>10</b><strong>Cadastrar contratos</strong><span>Escopo, quantidades, valores e documentos</span></button><button class="journey-card" onclick="scrollToModule(10)"><b>11</b><strong>Executar medições</strong><span>Avanço físico e medição contratual</span></button><button class="journey-card" onclick="scrollToModule(11)"><b>12</b><strong>Analisar gestão</strong><span>Custos, dashboards e planos de ação</span></button></div>
+  </section>
+
+  <section class="section" id="treinamentos">
+    <div class="section-head"><div><h2>Trilha de treinamentos</h2><p>Abra cada módulo para acessar caminho de tela, passo a passo, checklist e evidências.</p></div></div>
+    <div class="toolbar">
+      <input class="search" id="search" placeholder="Buscar módulo, processo ou caminho de tela..." oninput="applyFilters()">
+      <button class="filter-chip active" data-filter="todos" onclick="filterCourses('todos',this)">Todos</button><button class="filter-chip " data-filter="fundamentos" onclick="filterCourses('fundamentos',this)">Fundamentos</button><button class="filter-chip " data-filter="configuracao" onclick="filterCourses('configuracao',this)">Configuração</button><button class="filter-chip " data-filter="planejamento" onclick="filterCourses('planejamento',this)">Planejamento</button><button class="filter-chip " data-filter="execucao" onclick="filterCourses('execucao',this)">Execução</button><button class="filter-chip " data-filter="qualidade" onclick="filterCourses('qualidade',this)">Qualidade</button><button class="filter-chip " data-filter="contratos" onclick="filterCourses('contratos',this)">Contratos</button><button class="filter-chip " data-filter="medicoes" onclick="filterCourses('medicoes',this)">Medições</button><button class="filter-chip " data-filter="custos" onclick="filterCourses('custos',this)">Custos</button><button class="filter-chip " data-filter="gestao" onclick="filterCourses('gestao',this)">Gestão</button>
+    </div>
+    <div class="course-grid" id="courseGrid">
+    <article class="course-card" data-category="fundamentos" data-search="estrutura do prevision entenda projeto, lote, rede, pacote de trabalho, serviço, macrofluxo e atividade. projetos → selecionar obra">
+      <div class="course-top">
+        <span class="course-icon">🧭</span>
+        <span class="status-pill" id="status-estrutura">Não iniciado</span>
+      </div>
+      <span class="module-number">MÓDULO 01</span>
+      <h3>Estrutura do Prevision</h3>
+      <p>Entenda projeto, lote, rede, pacote de trabalho, serviço, macrofluxo e atividade.</p>
+      <div class="course-tags"><span>15 min</span><span>Essencial</span></div>
+      <div class="course-actions">
+        <button class="primary small" onclick="openModule('estrutura')">Iniciar treinamento</button>
+        <button class="ghost small" onclick="toggleComplete('estrutura')">Concluir</button>
+      </div>
+    </article>
+    
+    <article class="course-card" data-category="configuracao" data-search="criar e selecionar a obra cadastre a obra, preencha os dados básicos e ative o projeto para liberar os demais módulos. menu lateral → projetos">
+      <div class="course-top">
+        <span class="course-icon">🏗️</span>
+        <span class="status-pill" id="status-projeto">Não iniciado</span>
+      </div>
+      <span class="module-number">MÓDULO 02</span>
+      <h3>Criar e selecionar a obra</h3>
+      <p>Cadastre a obra, preencha os dados básicos e ative o projeto para liberar os demais módulos.</p>
+      <div class="course-tags"><span>20 min</span><span>Administrador</span></div>
+      <div class="course-actions">
+        <button class="primary small" onclick="openModule('projeto')">Iniciar treinamento</button>
+        <button class="ghost small" onclick="toggleComplete('projeto')">Concluir</button>
+      </div>
+    </article>
+    
+    <article class="course-card" data-category="configuracao" data-search="usuários e permissões convide usuários e aplique o nível de acesso adequado à função de cada colaborador. configurações → membros → convidar membro">
+      <div class="course-top">
+        <span class="course-icon">👥</span>
+        <span class="status-pill" id="status-usuarios">Não iniciado</span>
+      </div>
+      <span class="module-number">MÓDULO 03</span>
+      <h3>Usuários e permissões</h3>
+      <p>Convide usuários e aplique o nível de acesso adequado à função de cada colaborador.</p>
+      <div class="course-tags"><span>15 min</span><span>Administrador</span></div>
+      <div class="course-actions">
+        <button class="primary small" onclick="openModule('usuarios')">Iniciar treinamento</button>
+        <button class="ghost small" onclick="toggleComplete('usuarios')">Concluir</button>
+      </div>
+    </article>
+    
+    <article class="course-card" data-category="planejamento" data-search="calendário da obra configure período, dias úteis, sábados, feriados e recessos antes de lançar o cronograma. selecionar projeto → calendário">
+      <div class="course-top">
+        <span class="course-icon">📅</span>
+        <span class="status-pill" id="status-calendario">Não iniciado</span>
+      </div>
+      <span class="module-number">MÓDULO 04</span>
+      <h3>Calendário da obra</h3>
+      <p>Configure período, dias úteis, sábados, feriados e recessos antes de lançar o cronograma.</p>
+      <div class="course-tags"><span>20 min</span><span>Essencial</span></div>
+      <div class="course-actions">
+        <button class="primary small" onclick="openModule('calendario')">Iniciar treinamento</button>
+        <button class="ghost small" onclick="toggleComplete('calendario')">Concluir</button>
+      </div>
+    </article>
+    
+    <article class="course-card" data-category="planejamento" data-search="lotes, grupos e simultaneidade crie os locais da obra, organize a sequência executiva e configure lotes simultâneos. cronograma → funcionalidades → lotes">
+      <div class="course-top">
+        <span class="course-icon">🏘️</span>
+        <span class="status-pill" id="status-lotes">Não iniciado</span>
+      </div>
+      <span class="module-number">MÓDULO 05</span>
+      <h3>Lotes, grupos e simultaneidade</h3>
+      <p>Crie os locais da obra, organize a sequência executiva e configure lotes simultâneos.</p>
+      <div class="course-tags"><span>30 min</span><span>Intermediário</span></div>
+      <div class="course-actions">
+        <button class="primary small" onclick="openModule('lotes')">Iniciar treinamento</button>
+        <button class="ghost small" onclick="toggleComplete('lotes')">Concluir</button>
+      </div>
+    </article>
+    
+    <article class="course-card" data-category="planejamento" data-search="macrofluxo, redes e pacotes monte o modelo-padrão da sequência construtiva com redes, pacotes, serviços, duração e dependências. menu lateral → macrofluxo → criar macrofluxo">
+      <div class="course-top">
+        <span class="course-icon">🔀</span>
+        <span class="status-pill" id="status-macrofluxo">Não iniciado</span>
+      </div>
+      <span class="module-number">MÓDULO 06</span>
+      <h3>Macrofluxo, redes e pacotes</h3>
+      <p>Monte o modelo-padrão da sequência construtiva com redes, pacotes, serviços, duração e dependências.</p>
+      <div class="course-tags"><span>45 min</span><span>Intermediário</span></div>
+      <div class="course-actions">
+        <button class="primary small" onclick="openModule('macrofluxo')">Iniciar treinamento</button>
+        <button class="ghost small" onclick="toggleComplete('macrofluxo')">Concluir</button>
+      </div>
+    </article>
+    
+    <article class="course-card" data-category="planejamento" data-search="lançar e versionar o cronograma aplique o macrofluxo aos lotes, revise datas e crie a linha de base oficial. cronograma → funcionalidades → lançar macrofluxo">
+      <div class="course-top">
+        <span class="course-icon">📊</span>
+        <span class="status-pill" id="status-cronograma">Não iniciado</span>
+      </div>
+      <span class="module-number">MÓDULO 07</span>
+      <h3>Lançar e versionar o cronograma</h3>
+      <p>Aplique o macrofluxo aos lotes, revise datas e crie a linha de base oficial.</p>
+      <div class="course-tags"><span>35 min</span><span>Intermediário</span></div>
+      <div class="course-actions">
+        <button class="primary small" onclick="openModule('cronograma')">Iniciar treinamento</button>
+        <button class="ghost small" onclick="toggleComplete('cronograma')">Concluir</button>
+      </div>
+    </article>
+    
+    <article class="course-card" data-category="custos" data-search="orçamento e vínculo com serviços importe ou integre o orçamento e relacione seus itens aos serviços do planejamento. selecionar projeto → orçamento">
+      <div class="course-top">
+        <span class="course-icon">💰</span>
+        <span class="status-pill" id="status-orcamento">Não iniciado</span>
+      </div>
+      <span class="module-number">MÓDULO 08</span>
+      <h3>Orçamento e vínculo com serviços</h3>
+      <p>Importe ou integre o orçamento e relacione seus itens aos serviços do planejamento.</p>
+      <div class="course-tags"><span>35 min</span><span>Intermediário</span></div>
+      <div class="course-actions">
+        <button class="primary small" onclick="openModule('orcamento')">Iniciar treinamento</button>
+        <button class="ghost small" onclick="toggleComplete('orcamento')">Concluir</button>
+      </div>
+    </article>
+    
+    <article class="course-card" data-category="execucao" data-search="responsáveis e recursos associe responsáveis, equipes, empresas e recursos às atividades do planejamento. cronograma → funcionalidades → responsáveis / recursos">
+      <div class="course-top">
+        <span class="course-icon">🦺</span>
+        <span class="status-pill" id="status-responsaveis">Não iniciado</span>
+      </div>
+      <span class="module-number">MÓDULO 09</span>
+      <h3>Responsáveis e recursos</h3>
+      <p>Associe responsáveis, equipes, empresas e recursos às atividades do planejamento.</p>
+      <div class="course-tags"><span>20 min</span><span>Intermediário</span></div>
+      <div class="course-actions">
+        <button class="primary small" onclick="openModule('responsaveis')">Iniciar treinamento</button>
+        <button class="ghost small" onclick="toggleComplete('responsaveis')">Concluir</button>
+      </div>
+    </article>
+    
+    <article class="course-card" data-category="execucao" data-search="gestão de restrições registre impedimentos, responsáveis, prazo de remoção e impacto no cronograma. menu lateral → restrições">
+      <div class="course-top">
+        <span class="course-icon">⚠️</span>
+        <span class="status-pill" id="status-restricoes">Não iniciado</span>
+      </div>
+      <span class="module-number">MÓDULO 10</span>
+      <h3>Gestão de restrições</h3>
+      <p>Registre impedimentos, responsáveis, prazo de remoção e impacto no cronograma.</p>
+      <div class="course-tags"><span>25 min</span><span>Essencial</span></div>
+      <div class="course-actions">
+        <button class="primary small" onclick="openModule('restricoes')">Iniciar treinamento</button>
+        <button class="ghost small" onclick="toggleComplete('restricoes')">Concluir</button>
+      </div>
+    </article>
+    
+    <article class="course-card" data-category="qualidade" data-search="integração mobuss e fvs integre as obras, sincronize os serviços e crie o vínculo da fvs no momento da inspeção no mobuss. prevision: configurações → integrações → qualidade → mobuss">
+      <div class="course-top">
+        <span class="course-icon">✅</span>
+        <span class="status-pill" id="status-fvs">Não iniciado</span>
+      </div>
+      <span class="module-number">MÓDULO 11</span>
+      <h3>Integração Mobuss e FVS</h3>
+      <p>Integre as obras, sincronize os serviços e crie o vínculo da FVS no momento da inspeção no Mobuss.</p>
+      <div class="course-tags"><span>40 min</span><span>Avançado</span></div>
+      <div class="course-actions">
+        <button class="primary small" onclick="openModule('fvs')">Iniciar treinamento</button>
+        <button class="ghost small" onclick="toggleComplete('fvs')">Concluir</button>
+      </div>
+    </article>
+    
+    <article class="course-card" data-category="contratos" data-search="gestão de contratos cadastre fornecedor, vigência, escopo, itens, quantidades, valores e vínculos com o planejamento. selecionar projeto → gestão de contratos">
+      <div class="course-top">
+        <span class="course-icon">📑</span>
+        <span class="status-pill" id="status-contratos">Não iniciado</span>
+      </div>
+      <span class="module-number">MÓDULO 12</span>
+      <h3>Gestão de contratos</h3>
+      <p>Cadastre fornecedor, vigência, escopo, itens, quantidades, valores e vínculos com o planejamento.</p>
+      <div class="course-tags"><span>40 min</span><span>Avançado</span></div>
+      <div class="course-actions">
+        <button class="primary small" onclick="openModule('contratos')">Iniciar treinamento</button>
+        <button class="ghost small" onclick="toggleComplete('contratos')">Concluir</button>
+      </div>
+    </article>
+    
+    <article class="course-card" data-category="medicoes" data-search="medições físicas e contratuais atualize o avanço da obra e, quando aplicável, meça os serviços contratados com base em quantidade e qualidade. menu lateral → medições → nova medição">
+      <div class="course-top">
+        <span class="course-icon">📏</span>
+        <span class="status-pill" id="status-medicoes">Não iniciado</span>
+      </div>
+      <span class="module-number">MÓDULO 13</span>
+      <h3>Medições físicas e contratuais</h3>
+      <p>Atualize o avanço da obra e, quando aplicável, meça os serviços contratados com base em quantidade e qualidade.</p>
+      <div class="course-tags"><span>45 min</span><span>Avançado</span></div>
+      <div class="course-actions">
+        <button class="primary small" onclick="openModule('medicoes')">Iniciar treinamento</button>
+        <button class="ghost small" onclick="toggleComplete('medicoes')">Concluir</button>
+      </div>
+    </article>
+    
+    <article class="course-card" data-category="custos" data-search="gestão de custos acompanhe orçamento, comprometido, realizado, projeção final e desvios da obra. home → gestão de custos">
+      <div class="course-top">
+        <span class="course-icon">📈</span>
+        <span class="status-pill" id="status-custos">Não iniciado</span>
+      </div>
+      <span class="module-number">MÓDULO 14</span>
+      <h3>Gestão de custos</h3>
+      <p>Acompanhe orçamento, comprometido, realizado, projeção final e desvios da obra.</p>
+      <div class="course-tags"><span>30 min</span><span>Avançado</span></div>
+      <div class="course-actions">
+        <button class="primary small" onclick="openModule('custos')">Iniciar treinamento</button>
+        <button class="ghost small" onclick="toggleComplete('custos')">Concluir</button>
+      </div>
+    </article>
+    
+    <article class="course-card" data-category="gestao" data-search="dashboards e rotina de gestão monitore prazo, avanço, produtividade, restrições, qualidade, contratos e custos. menu lateral → dashboard">
+      <div class="course-top">
+        <span class="course-icon">📊</span>
+        <span class="status-pill" id="status-dashboards">Não iniciado</span>
+      </div>
+      <span class="module-number">MÓDULO 15</span>
+      <h3>Dashboards e rotina de gestão</h3>
+      <p>Monitore prazo, avanço, produtividade, restrições, qualidade, contratos e custos.</p>
+      <div class="course-tags"><span>25 min</span><span>Gestão</span></div>
+      <div class="course-actions">
+        <button class="primary small" onclick="openModule('dashboards')">Iniciar treinamento</button>
+        <button class="ghost small" onclick="toggleComplete('dashboards')">Concluir</button>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section class="section" id="fluxo">
+    <div class="section-head"><div><h2>Fluxo integrado Prevision + Mobuss + Sienge</h2><p>Visão resumida do relacionamento entre planejamento, qualidade, contratos e custos.</p></div></div>
+    <div class="flow-board"><div class="flow-row">
+      <div class="flow-node">Projeto e calendário</div>
+      <div class="flow-node">Lotes e redes</div>
+      <div class="flow-node">Macrofluxo</div>
+      <div class="flow-node special">Cronograma Prevision</div>
+      <div class="flow-node">Orçamento / Sienge</div>
+      <div class="flow-node special">FVS no Mobuss</div>
+      <div class="flow-node">Contrato e escopo</div>
+      <div class="flow-node">Medição física</div>
+      <div class="flow-node">Medição contratual</div>
+      <div class="flow-node special">Custos e dashboards</div>
+    </div></div>
+  </section>
+
+  <section class="section" id="governanca">
+    <div class="section-head"><div><h2>Matriz mínima de governança</h2><p>Defina responsáveis para manter os dados atualizados e confiáveis.</p></div></div>
+    <div class="matrix-wrap">
+      <table>
+        <thead><tr><th>Processo</th><th>Responsável principal</th><th>Validador</th><th>Frequência</th><th>Evidência</th></tr></thead>
+        <tbody>
+          <tr><td>Estrutura e calendário</td><td>Planejamento</td><td>Gerente de Engenharia</td><td>Implantação e revisões controladas</td><td>Linha de base aprovada</td></tr>
+          <tr><td>Atualização do cronograma</td><td>Engenheiro / Planejamento</td><td>Diretor de Engenharia</td><td>Semanal</td><td>Medição e versão do cronograma</td></tr>
+          <tr><td>FVS e não conformidades</td><td>Qualidade / Engenharia</td><td>Coordenação da Qualidade</td><td>Conforme execução</td><td>FVS e fotos no Mobuss</td></tr>
+          <tr><td>Contratos e escopo</td><td>Engenharia / Suprimentos</td><td>Diretoria</td><td>Na contratação e aditivos</td><td>Contrato e planilha de itens</td></tr>
+          <tr><td>Medição contratual</td><td>Engenheiro</td><td>Gestor / Diretoria</td><td>Mensal</td><td>Boletim, FVS e aceite</td></tr>
+          <tr><td>Custos e projeção</td><td>Engenharia de Custos</td><td>Diretoria</td><td>Mensal</td><td>Relatório de desvio e plano de ação</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="rotina">
+    <div class="section-head"><div><h2>Rotina operacional recomendada</h2><p>Cadência para manter planejamento e execução conectados.</p></div></div>
+    <div class="course-grid">
+      <article class="course-card"><span class="course-icon">☀️</span><h3>Diariamente</h3><p>Atualizar restrições críticas, acompanhar liberações, registrar início e conclusão de atividades e executar FVS.</p></article>
+      <article class="course-card"><span class="course-icon">📅</span><h3>Semanalmente</h3><p>Realizar reunião de planejamento, atualizar avanço, revisar atrasos, reprogramar atividades e acompanhar PPC.</p></article>
+      <article class="course-card"><span class="course-icon">📊</span><h3>Mensalmente</h3><p>Fechar medições, revisar contratos, atualizar projeção de custos, emitir relatório executivo e salvar versão.</p></article>
+    </div>
+  </section>
+
+  <footer class="footer"><span><b>Universidade Corporativa Grupo MNGT</b> • Base de treinamento Prevision</span><span>Conteúdo interno para capacitação e homologação</span></footer>
+</main>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModule()">
+  <div class="modal-box">
+    <div class="modal-head"><button class="close" onclick="closeModule()">×</button></div>
+    <div id="modalContent"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+    <template id="tpl-estrutura">
+      <div class="module-detail">
+        <div class="detail-banner">
+          <div class="detail-icon">🧭</div>
+          <div>
+            <span class="module-number">TREINAMENTO PREVISION</span>
+            <h2>Estrutura do Prevision</h2>
+            <p>Entenda projeto, lote, rede, pacote de trabalho, serviço, macrofluxo e atividade.</p>
+          </div>
+          <div class="detail-meta"><b>15 min</b><span>Essencial</span></div>
+        </div>
+
+        <div class="path-box"><span>CAMINHO DE TELA</span><strong>Projetos → Selecionar obra</strong></div>
+
+        <div class="detail-grid">
+          <section class="panel">
+            <h3>🎯 Objetivo</h3>
+            <p>Compreender a lógica usada pelo Prevision antes de iniciar qualquer cadastro.</p>
+          </section>
+          <section class="panel video-panel">
+            <h3>🎬 Vídeo do treinamento</h3>
+            <div class="video-placeholder">
+              <div class="play-button">▶</div>
+              <p>Adicione aqui o vídeo oficial deste processo.</p>
+              <small>Edite o campo <code>videoMap</code> no JavaScript.</small>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel full">
+          <h3>Passo a passo</h3>
+          <div class="steps-list"><div class="step-item"><div class="step-num">1</div><div><h4>Conheça o conceito de Projeto</h4><p>O projeto representa a obra ou empreendimento que será planejado e acompanhado.</p></div></div><div class="step-item"><div class="step-num">2</div><div><h4>Defina os Lotes</h4><p>Lotes são os locais físicos da execução: casas, blocos, pavimentos, torres ou áreas comuns.</p></div></div><div class="step-item"><div class="step-num">3</div><div><h4>Organize as Redes</h4><p>Redes representam frentes de trabalho, como casas, infraestrutura, fachadas e áreas comuns.</p></div></div><div class="step-item"><div class="step-num">4</div><div><h4>Estruture os Pacotes</h4><p>Pacotes agrupam etapas macro, como Fundação, Estrutura, Alvenaria e Acabamentos.</p></div></div><div class="step-item"><div class="step-num">5</div><div><h4>Detalhe os Serviços</h4><p>Serviços são atividades mensuráveis e inspecionáveis dentro de cada pacote.</p></div></div><div class="step-item"><div class="step-num">6</div><div><h4>Entenda o Macrofluxo</h4><p>O macrofluxo é o modelo da sequência construtiva, com durações e dependências.</p></div></div></div>
+        </section>
+
+        <div class="attention"><b>⚠ Atenção:</b> A estrutura deve ser validada antes de cadastrar orçamento, contratos, FVS e medições.</div>
+
+        <section class="panel full">
+          <div class="panel-head">
+            <div><h3>Checklist de validação</h3><p>Marque os itens durante a execução na base de teste.</p></div>
+            <button class="ghost small" onclick="resetChecklist('estrutura')">Limpar</button>
+          </div>
+          <div class="check-grid"><label class="check-item"><input type="checkbox" data-module="estrutura"><span>Projeto identificado</span></label><label class="check-item"><input type="checkbox" data-module="estrutura"><span>Lotes definidos</span></label><label class="check-item"><input type="checkbox" data-module="estrutura"><span>Redes definidas</span></label><label class="check-item"><input type="checkbox" data-module="estrutura"><span>Pacotes padronizados</span></label><label class="check-item"><input type="checkbox" data-module="estrutura"><span>Serviços mensuráveis</span></label></div>
+        </section>
+
+        <section class="panel full evidence-panel">
+          <h3>📎 Evidências do treinamento</h3>
+          <p>Anexe prints, documentos ou observações que comprovem a configuração.</p>
+          <div class="evidence-row">
+            <input type="file" multiple onchange="showFiles(this,'files-estrutura')">
+            <textarea id="notes-estrutura" placeholder="Registre observações, erros encontrados e ações necessárias..."></textarea>
+          </div>
+          <div class="file-list" id="files-estrutura"></div>
+        </section>
+
+        <div class="detail-footer">
+          <button class="ghost" onclick="closeModule()">Voltar à trilha</button>
+          <button class="primary" onclick="completeFromModal('estrutura')">Marcar como concluído</button>
+        </div>
+      </div>
+    </template>
+    
+    <template id="tpl-projeto">
+      <div class="module-detail">
+        <div class="detail-banner">
+          <div class="detail-icon">🏗️</div>
+          <div>
+            <span class="module-number">TREINAMENTO PREVISION</span>
+            <h2>Criar e selecionar a obra</h2>
+            <p>Cadastre a obra, preencha os dados básicos e ative o projeto para liberar os demais módulos.</p>
+          </div>
+          <div class="detail-meta"><b>20 min</b><span>Administrador</span></div>
+        </div>
+
+        <div class="path-box"><span>CAMINHO DE TELA</span><strong>Menu lateral → Projetos</strong></div>
+
+        <div class="detail-grid">
+          <section class="panel">
+            <h3>🎯 Objetivo</h3>
+            <p>Criar ou selecionar corretamente o empreendimento que será configurado.</p>
+          </section>
+          <section class="panel video-panel">
+            <h3>🎬 Vídeo do treinamento</h3>
+            <div class="video-placeholder">
+              <div class="play-button">▶</div>
+              <p>Adicione aqui o vídeo oficial deste processo.</p>
+              <small>Edite o campo <code>videoMap</code> no JavaScript.</small>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel full">
+          <h3>Passo a passo</h3>
+          <div class="steps-list"><div class="step-item"><div class="step-num">1</div><div><h4>Acesse Projetos</h4><p>No menu lateral, abra a tela Projetos.</p></div></div><div class="step-item"><div class="step-num">2</div><div><h4>Crie um novo projeto</h4><p>Clique em Criar projeto, no botão + ou na opção equivalente disponível para seu perfil.</p></div></div><div class="step-item"><div class="step-num">3</div><div><h4>Preencha os dados</h4><p>Informe nome, código interno, endereço, cidade, datas previstas, responsável e imagem.</p></div></div><div class="step-item"><div class="step-num">4</div><div><h4>Salve o cadastro</h4><p>Revise os dados e confirme a criação.</p></div></div><div class="step-item"><div class="step-num">5</div><div><h4>Selecione a obra</h4><p>Clique em Selecionar e confirme se o nome aparece no topo do menu.</p></div></div><div class="step-item"><div class="step-num">6</div><div><h4>Valide os módulos</h4><p>Cronograma, Medições, Orçamento e Calendário devem ficar disponíveis após a seleção.</p></div></div></div>
+        </section>
+
+        <div class="attention"><b>⚠ Atenção:</b> Se a opção de criar projeto não aparecer, valide a permissão de administrador e o limite contratado de obras.</div>
+
+        <section class="panel full">
+          <div class="panel-head">
+            <div><h3>Checklist de validação</h3><p>Marque os itens durante a execução na base de teste.</p></div>
+            <button class="ghost small" onclick="resetChecklist('projeto')">Limpar</button>
+          </div>
+          <div class="check-grid"><label class="check-item"><input type="checkbox" data-module="projeto"><span>Nome e código corretos</span></label><label class="check-item"><input type="checkbox" data-module="projeto"><span>Datas revisadas</span></label><label class="check-item"><input type="checkbox" data-module="projeto"><span>Responsável definido</span></label><label class="check-item"><input type="checkbox" data-module="projeto"><span>Projeto selecionado</span></label></div>
+        </section>
+
+        <section class="panel full evidence-panel">
+          <h3>📎 Evidências do treinamento</h3>
+          <p>Anexe prints, documentos ou observações que comprovem a configuração.</p>
+          <div class="evidence-row">
+            <input type="file" multiple onchange="showFiles(this,'files-projeto')">
+            <textarea id="notes-projeto" placeholder="Registre observações, erros encontrados e ações necessárias..."></textarea>
+          </div>
+          <div class="file-list" id="files-projeto"></div>
+        </section>
+
+        <div class="detail-footer">
+          <button class="ghost" onclick="closeModule()">Voltar à trilha</button>
+          <button class="primary" onclick="completeFromModal('projeto')">Marcar como concluído</button>
+        </div>
+      </div>
+    </template>
+    
+    <template id="tpl-usuarios">
+      <div class="module-detail">
+        <div class="detail-banner">
+          <div class="detail-icon">👥</div>
+          <div>
+            <span class="module-number">TREINAMENTO PREVISION</span>
+            <h2>Usuários e permissões</h2>
+            <p>Convide usuários e aplique o nível de acesso adequado à função de cada colaborador.</p>
+          </div>
+          <div class="detail-meta"><b>15 min</b><span>Administrador</span></div>
+        </div>
+
+        <div class="path-box"><span>CAMINHO DE TELA</span><strong>Configurações → Membros → Convidar membro</strong></div>
+
+        <div class="detail-grid">
+          <section class="panel">
+            <h3>🎯 Objetivo</h3>
+            <p>Garantir acesso seguro, rastreável e compatível com as responsabilidades.</p>
+          </section>
+          <section class="panel video-panel">
+            <h3>🎬 Vídeo do treinamento</h3>
+            <div class="video-placeholder">
+              <div class="play-button">▶</div>
+              <p>Adicione aqui o vídeo oficial deste processo.</p>
+              <small>Edite o campo <code>videoMap</code> no JavaScript.</small>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel full">
+          <h3>Passo a passo</h3>
+          <div class="steps-list"><div class="step-item"><div class="step-num">1</div><div><h4>Abra Configurações</h4><p>No menu lateral, acesse Configurações.</p></div></div><div class="step-item"><div class="step-num">2</div><div><h4>Entre em Membros</h4><p>Selecione a aba Membros.</p></div></div><div class="step-item"><div class="step-num">3</div><div><h4>Convide o colaborador</h4><p>Clique em Convidar membro e informe nome e e-mail.</p></div></div><div class="step-item"><div class="step-num">4</div><div><h4>Defina o perfil</h4><p>Escolha Administrador, Normal, Visualização e medições ou Somente visualização.</p></div></div><div class="step-item"><div class="step-num">5</div><div><h4>Selecione a obra</h4><p>Vincule o usuário apenas aos projetos necessários.</p></div></div><div class="step-item"><div class="step-num">6</div><div><h4>Envie e valide</h4><p>Envie o convite e confirme o primeiro acesso.</p></div></div></div>
+        </section>
+
+        <div class="attention"><b>⚠ Atenção:</b> Evite perfis administrativos para usuários que precisam apenas consultar ou lançar medições.</div>
+
+        <section class="panel full">
+          <div class="panel-head">
+            <div><h3>Checklist de validação</h3><p>Marque os itens durante a execução na base de teste.</p></div>
+            <button class="ghost small" onclick="resetChecklist('usuarios')">Limpar</button>
+          </div>
+          <div class="check-grid"><label class="check-item"><input type="checkbox" data-module="usuarios"><span>E-mail correto</span></label><label class="check-item"><input type="checkbox" data-module="usuarios"><span>Perfil adequado</span></label><label class="check-item"><input type="checkbox" data-module="usuarios"><span>Obras corretas</span></label><label class="check-item"><input type="checkbox" data-module="usuarios"><span>Primeiro acesso validado</span></label></div>
+        </section>
+
+        <section class="panel full evidence-panel">
+          <h3>📎 Evidências do treinamento</h3>
+          <p>Anexe prints, documentos ou observações que comprovem a configuração.</p>
+          <div class="evidence-row">
+            <input type="file" multiple onchange="showFiles(this,'files-usuarios')">
+            <textarea id="notes-usuarios" placeholder="Registre observações, erros encontrados e ações necessárias..."></textarea>
+          </div>
+          <div class="file-list" id="files-usuarios"></div>
+        </section>
+
+        <div class="detail-footer">
+          <button class="ghost" onclick="closeModule()">Voltar à trilha</button>
+          <button class="primary" onclick="completeFromModal('usuarios')">Marcar como concluído</button>
+        </div>
+      </div>
+    </template>
+    
+    <template id="tpl-calendario">
+      <div class="module-detail">
+        <div class="detail-banner">
+          <div class="detail-icon">📅</div>
+          <div>
+            <span class="module-number">TREINAMENTO PREVISION</span>
+            <h2>Calendário da obra</h2>
+            <p>Configure período, dias úteis, sábados, feriados e recessos antes de lançar o cronograma.</p>
+          </div>
+          <div class="detail-meta"><b>20 min</b><span>Essencial</span></div>
+        </div>
+
+        <div class="path-box"><span>CAMINHO DE TELA</span><strong>Selecionar projeto → Calendário</strong></div>
+
+        <div class="detail-grid">
+          <section class="panel">
+            <h3>🎯 Objetivo</h3>
+            <p>Criar a base temporal correta para o cálculo das atividades.</p>
+          </section>
+          <section class="panel video-panel">
+            <h3>🎬 Vídeo do treinamento</h3>
+            <div class="video-placeholder">
+              <div class="play-button">▶</div>
+              <p>Adicione aqui o vídeo oficial deste processo.</p>
+              <small>Edite o campo <code>videoMap</code> no JavaScript.</small>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel full">
+          <h3>Passo a passo</h3>
+          <div class="steps-list"><div class="step-item"><div class="step-num">1</div><div><h4>Abra o Calendário</h4><p>Selecione a obra e clique em Calendário.</p></div></div><div class="step-item"><div class="step-num">2</div><div><h4>Defina a duração</h4><p>Configure o período total previsto da obra.</p></div></div><div class="step-item"><div class="step-num">3</div><div><h4>Marque dias úteis</h4><p>Selecione os dias da semana utilizados na operação.</p></div></div><div class="step-item"><div class="step-num">4</div><div><h4>Cadastre feriados</h4><p>Inclua feriados nacionais, estaduais e municipais.</p></div></div><div class="step-item"><div class="step-num">5</div><div><h4>Cadastre recessos</h4><p>Bloqueie férias coletivas, recessos e paralisações previstas.</p></div></div><div class="step-item"><div class="step-num">6</div><div><h4>Revise e salve</h4><p>Confirme visualmente os dias ativos e grave a configuração.</p></div></div></div>
+        </section>
+
+        <div class="attention"><b>⚠ Atenção:</b> Alterações no calendário após o lançamento do macrofluxo podem recalcular as datas do cronograma.</div>
+
+        <section class="panel full">
+          <div class="panel-head">
+            <div><h3>Checklist de validação</h3><p>Marque os itens durante a execução na base de teste.</p></div>
+            <button class="ghost small" onclick="resetChecklist('calendario')">Limpar</button>
+          </div>
+          <div class="check-grid"><label class="check-item"><input type="checkbox" data-module="calendario"><span>Início correto</span></label><label class="check-item"><input type="checkbox" data-module="calendario"><span>Término suficiente</span></label><label class="check-item"><input type="checkbox" data-module="calendario"><span>Feriados cadastrados</span></label><label class="check-item"><input type="checkbox" data-module="calendario"><span>Recessos cadastrados</span></label><label class="check-item"><input type="checkbox" data-module="calendario"><span>Sábados validados</span></label></div>
+        </section>
+
+        <section class="panel full evidence-panel">
+          <h3>📎 Evidências do treinamento</h3>
+          <p>Anexe prints, documentos ou observações que comprovem a configuração.</p>
+          <div class="evidence-row">
+            <input type="file" multiple onchange="showFiles(this,'files-calendario')">
+            <textarea id="notes-calendario" placeholder="Registre observações, erros encontrados e ações necessárias..."></textarea>
+          </div>
+          <div class="file-list" id="files-calendario"></div>
+        </section>
+
+        <div class="detail-footer">
+          <button class="ghost" onclick="closeModule()">Voltar à trilha</button>
+          <button class="primary" onclick="completeFromModal('calendario')">Marcar como concluído</button>
+        </div>
+      </div>
+    </template>
+    
+    <template id="tpl-lotes">
+      <div class="module-detail">
+        <div class="detail-banner">
+          <div class="detail-icon">🏘️</div>
+          <div>
+            <span class="module-number">TREINAMENTO PREVISION</span>
+            <h2>Lotes, grupos e simultaneidade</h2>
+            <p>Crie os locais da obra, organize a sequência executiva e configure lotes simultâneos.</p>
+          </div>
+          <div class="detail-meta"><b>30 min</b><span>Intermediário</span></div>
+        </div>
+
+        <div class="path-box"><span>CAMINHO DE TELA</span><strong>Cronograma → Funcionalidades → Lotes</strong></div>
+
+        <div class="detail-grid">
+          <section class="panel">
+            <h3>🎯 Objetivo</h3>
+            <p>Representar corretamente as unidades e frentes físicas onde os serviços serão executados.</p>
+          </section>
+          <section class="panel video-panel">
+            <h3>🎬 Vídeo do treinamento</h3>
+            <div class="video-placeholder">
+              <div class="play-button">▶</div>
+              <p>Adicione aqui o vídeo oficial deste processo.</p>
+              <small>Edite o campo <code>videoMap</code> no JavaScript.</small>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel full">
+          <h3>Passo a passo</h3>
+          <div class="steps-list"><div class="step-item"><div class="step-num">1</div><div><h4>Abra o Cronograma</h4><p>Entre no projeto e acesse Cronograma.</p></div></div><div class="step-item"><div class="step-num">2</div><div><h4>Abra Funcionalidades</h4><p>Use o menu localizado no lado direito da tela.</p></div></div><div class="step-item"><div class="step-num">3</div><div><h4>Selecione Lotes</h4><p>Clique em Lotes e depois no botão +.</p></div></div><div class="step-item"><div class="step-num">4</div><div><h4>Crie ou importe</h4><p>Cadastre individualmente, crie múltiplos lotes ou copie de outro projeto.</p></div></div><div class="step-item"><div class="step-num">5</div><div><h4>Reordene os lotes</h4><p>Nos três pontos, use Reordenar lotes para refletir o plano de ataque.</p></div></div><div class="step-item"><div class="step-num">6</div><div><h4>Configure simultaneidade</h4><p>Selecione lotes, pacotes e o ritmo de execução em paralelo.</p></div></div></div>
+        </section>
+
+        <div class="attention"><b>⚠ Atenção:</b> O ritmo de simultaneidade deve ser inteiro, maior que 1 e nunca superior ao número de lotes selecionados.</div>
+
+        <section class="panel full">
+          <div class="panel-head">
+            <div><h3>Checklist de validação</h3><p>Marque os itens durante a execução na base de teste.</p></div>
+            <button class="ghost small" onclick="resetChecklist('lotes')">Limpar</button>
+          </div>
+          <div class="check-grid"><label class="check-item"><input type="checkbox" data-module="lotes"><span>Lotes completos</span></label><label class="check-item"><input type="checkbox" data-module="lotes"><span>Grupos organizados</span></label><label class="check-item"><input type="checkbox" data-module="lotes"><span>Ordem executiva validada</span></label><label class="check-item"><input type="checkbox" data-module="lotes"><span>Ritmo validado</span></label></div>
+        </section>
+
+        <section class="panel full evidence-panel">
+          <h3>📎 Evidências do treinamento</h3>
+          <p>Anexe prints, documentos ou observações que comprovem a configuração.</p>
+          <div class="evidence-row">
+            <input type="file" multiple onchange="showFiles(this,'files-lotes')">
+            <textarea id="notes-lotes" placeholder="Registre observações, erros encontrados e ações necessárias..."></textarea>
+          </div>
+          <div class="file-list" id="files-lotes"></div>
+        </section>
+
+        <div class="detail-footer">
+          <button class="ghost" onclick="closeModule()">Voltar à trilha</button>
+          <button class="primary" onclick="completeFromModal('lotes')">Marcar como concluído</button>
+        </div>
+      </div>
+    </template>
+    
+    <template id="tpl-macrofluxo">
+      <div class="module-detail">
+        <div class="detail-banner">
+          <div class="detail-icon">🔀</div>
+          <div>
+            <span class="module-number">TREINAMENTO PREVISION</span>
+            <h2>Macrofluxo, redes e pacotes</h2>
+            <p>Monte o modelo-padrão da sequência construtiva com redes, pacotes, serviços, duração e dependências.</p>
+          </div>
+          <div class="detail-meta"><b>45 min</b><span>Intermediário</span></div>
+        </div>
+
+        <div class="path-box"><span>CAMINHO DE TELA</span><strong>Menu lateral → Macrofluxo → Criar macrofluxo</strong></div>
+
+        <div class="detail-grid">
+          <section class="panel">
+            <h3>🎯 Objetivo</h3>
+            <p>Construir o esqueleto técnico que será aplicado ao cronograma da obra.</p>
+          </section>
+          <section class="panel video-panel">
+            <h3>🎬 Vídeo do treinamento</h3>
+            <div class="video-placeholder">
+              <div class="play-button">▶</div>
+              <p>Adicione aqui o vídeo oficial deste processo.</p>
+              <small>Edite o campo <code>videoMap</code> no JavaScript.</small>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel full">
+          <h3>Passo a passo</h3>
+          <div class="steps-list"><div class="step-item"><div class="step-num">1</div><div><h4>Crie o macrofluxo</h4><p>Clique em Criar macrofluxo e use um nome padronizado.</p></div></div><div class="step-item"><div class="step-num">2</div><div><h4>Cadastre as redes</h4><p>Use o botão + para criar frentes como Casas, Infraestrutura, Fachadas e Área comum.</p></div></div><div class="step-item"><div class="step-num">3</div><div><h4>Crie os pacotes</h4><p>Clique na área de trabalho e cadastre pacotes como FUN, EST, ALV, HID e ELE.</p></div></div><div class="step-item"><div class="step-num">4</div><div><h4>Cadastre os serviços</h4><p>Inclua atividades específicas e mensuráveis dentro de cada pacote.</p></div></div><div class="step-item"><div class="step-num">5</div><div><h4>Defina durações</h4><p>Informe a duração planejada de cada serviço.</p></div></div><div class="step-item"><div class="step-num">6</div><div><h4>Configure dependências</h4><p>Vincule predecessor, sucessor, tipo de relação e intervalos.</p></div></div></div>
+        </section>
+
+        <div class="attention"><b>⚠ Atenção:</b> Não utilize serviços genéricos. O nome deve permitir orçamento, contrato, FVS e medição no mesmo nível de referência.</div>
+
+        <section class="panel full">
+          <div class="panel-head">
+            <div><h3>Checklist de validação</h3><p>Marque os itens durante a execução na base de teste.</p></div>
+            <button class="ghost small" onclick="resetChecklist('macrofluxo')">Limpar</button>
+          </div>
+          <div class="check-grid"><label class="check-item"><input type="checkbox" data-module="macrofluxo"><span>Redes criadas</span></label><label class="check-item"><input type="checkbox" data-module="macrofluxo"><span>Pacotes codificados</span></label><label class="check-item"><input type="checkbox" data-module="macrofluxo"><span>Serviços específicos</span></label><label class="check-item"><input type="checkbox" data-module="macrofluxo"><span>Durações validadas</span></label><label class="check-item"><input type="checkbox" data-module="macrofluxo"><span>Dependências testadas</span></label></div>
+        </section>
+
+        <section class="panel full evidence-panel">
+          <h3>📎 Evidências do treinamento</h3>
+          <p>Anexe prints, documentos ou observações que comprovem a configuração.</p>
+          <div class="evidence-row">
+            <input type="file" multiple onchange="showFiles(this,'files-macrofluxo')">
+            <textarea id="notes-macrofluxo" placeholder="Registre observações, erros encontrados e ações necessárias..."></textarea>
+          </div>
+          <div class="file-list" id="files-macrofluxo"></div>
+        </section>
+
+        <div class="detail-footer">
+          <button class="ghost" onclick="closeModule()">Voltar à trilha</button>
+          <button class="primary" onclick="completeFromModal('macrofluxo')">Marcar como concluído</button>
+        </div>
+      </div>
+    </template>
+    
+    <template id="tpl-cronograma">
+      <div class="module-detail">
+        <div class="detail-banner">
+          <div class="detail-icon">📊</div>
+          <div>
+            <span class="module-number">TREINAMENTO PREVISION</span>
+            <h2>Lançar e versionar o cronograma</h2>
+            <p>Aplique o macrofluxo aos lotes, revise datas e crie a linha de base oficial.</p>
+          </div>
+          <div class="detail-meta"><b>35 min</b><span>Intermediário</span></div>
+        </div>
+
+        <div class="path-box"><span>CAMINHO DE TELA</span><strong>Cronograma → Funcionalidades → Lançar macrofluxo</strong></div>
+
+        <div class="detail-grid">
+          <section class="panel">
+            <h3>🎯 Objetivo</h3>
+            <p>Gerar o cronograma operacional e estabelecer uma referência aprovada.</p>
+          </section>
+          <section class="panel video-panel">
+            <h3>🎬 Vídeo do treinamento</h3>
+            <div class="video-placeholder">
+              <div class="play-button">▶</div>
+              <p>Adicione aqui o vídeo oficial deste processo.</p>
+              <small>Edite o campo <code>videoMap</code> no JavaScript.</small>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel full">
+          <h3>Passo a passo</h3>
+          <div class="steps-list"><div class="step-item"><div class="step-num">1</div><div><h4>Abra Lançar macrofluxo</h4><p>No Cronograma, acesse Funcionalidades.</p></div></div><div class="step-item"><div class="step-num">2</div><div><h4>Defina a data inicial</h4><p>Informe a data de início da frente selecionada.</p></div></div><div class="step-item"><div class="step-num">3</div><div><h4>Selecione o modelo</h4><p>Escolha o macrofluxo e a rede correspondente.</p></div></div><div class="step-item"><div class="step-num">4</div><div><h4>Selecione os lotes</h4><p>Defina onde o modelo será aplicado.</p></div></div><div class="step-item"><div class="step-num">5</div><div><h4>Revise o resultado</h4><p>Valide prazo final, folgas, sobreposições e sequência.</p></div></div><div class="step-item"><div class="step-num">6</div><div><h4>Crie a linha de base</h4><p>Salve a versão LB00 — Planejamento Inicial Aprovado.</p></div></div></div>
+        </section>
+
+        <div class="attention"><b>⚠ Atenção:</b> Não substitua a linha de base aprovada. Para mudanças, crie versões RP01, RP02 e assim por diante.</div>
+
+        <section class="panel full">
+          <div class="panel-head">
+            <div><h3>Checklist de validação</h3><p>Marque os itens durante a execução na base de teste.</p></div>
+            <button class="ghost small" onclick="resetChecklist('cronograma')">Limpar</button>
+          </div>
+          <div class="check-grid"><label class="check-item"><input type="checkbox" data-module="cronograma"><span>Macrofluxo lançado</span></label><label class="check-item"><input type="checkbox" data-module="cronograma"><span>Datas revisadas</span></label><label class="check-item"><input type="checkbox" data-module="cronograma"><span>Sequência validada</span></label><label class="check-item"><input type="checkbox" data-module="cronograma"><span>Linha de base salva</span></label></div>
+        </section>
+
+        <section class="panel full evidence-panel">
+          <h3>📎 Evidências do treinamento</h3>
+          <p>Anexe prints, documentos ou observações que comprovem a configuração.</p>
+          <div class="evidence-row">
+            <input type="file" multiple onchange="showFiles(this,'files-cronograma')">
+            <textarea id="notes-cronograma" placeholder="Registre observações, erros encontrados e ações necessárias..."></textarea>
+          </div>
+          <div class="file-list" id="files-cronograma"></div>
+        </section>
+
+        <div class="detail-footer">
+          <button class="ghost" onclick="closeModule()">Voltar à trilha</button>
+          <button class="primary" onclick="completeFromModal('cronograma')">Marcar como concluído</button>
+        </div>
+      </div>
+    </template>
+    
+    <template id="tpl-orcamento">
+      <div class="module-detail">
+        <div class="detail-banner">
+          <div class="detail-icon">💰</div>
+          <div>
+            <span class="module-number">TREINAMENTO PREVISION</span>
+            <h2>Orçamento e vínculo com serviços</h2>
+            <p>Importe ou integre o orçamento e relacione seus itens aos serviços do planejamento.</p>
+          </div>
+          <div class="detail-meta"><b>35 min</b><span>Intermediário</span></div>
+        </div>
+
+        <div class="path-box"><span>CAMINHO DE TELA</span><strong>Selecionar projeto → Orçamento</strong></div>
+
+        <div class="detail-grid">
+          <section class="panel">
+            <h3>🎯 Objetivo</h3>
+            <p>Conectar prazo, quantidade e custo na mesma estrutura gerencial.</p>
+          </section>
+          <section class="panel video-panel">
+            <h3>🎬 Vídeo do treinamento</h3>
+            <div class="video-placeholder">
+              <div class="play-button">▶</div>
+              <p>Adicione aqui o vídeo oficial deste processo.</p>
+              <small>Edite o campo <code>videoMap</code> no JavaScript.</small>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel full">
+          <h3>Passo a passo</h3>
+          <div class="steps-list"><div class="step-item"><div class="step-num">1</div><div><h4>Prepare a base</h4><p>Organize código, descrição, unidade, quantidade, custo unitário, custo total e centro de custo.</p></div></div><div class="step-item"><div class="step-num">2</div><div><h4>Abra Orçamento</h4><p>Selecione a obra e acesse o módulo.</p></div></div><div class="step-item"><div class="step-num">3</div><div><h4>Escolha a origem</h4><p>Importe arquivo, integre ao Sienge ou use o cadastro disponível.</p></div></div><div class="step-item"><div class="step-num">4</div><div><h4>Revise os itens</h4><p>Corrija descrições, unidades, duplicidades e itens sem estrutura.</p></div></div><div class="step-item"><div class="step-num">5</div><div><h4>Faça os vínculos</h4><p>Relacione cada item ao pacote e serviço correspondente.</p></div></div><div class="step-item"><div class="step-num">6</div><div><h4>Valide os totais</h4><p>Compare o valor final com o orçamento oficial da obra.</p></div></div></div>
+        </section>
+
+        <div class="attention"><b>⚠ Atenção:</b> O total importado deve coincidir com a origem e nenhum item relevante pode permanecer sem vínculo.</div>
+
+        <section class="panel full">
+          <div class="panel-head">
+            <div><h3>Checklist de validação</h3><p>Marque os itens durante a execução na base de teste.</p></div>
+            <button class="ghost small" onclick="resetChecklist('orcamento')">Limpar</button>
+          </div>
+          <div class="check-grid"><label class="check-item"><input type="checkbox" data-module="orcamento"><span>Total conferido</span></label><label class="check-item"><input type="checkbox" data-module="orcamento"><span>Unidades corretas</span></label><label class="check-item"><input type="checkbox" data-module="orcamento"><span>Itens vinculados</span></label><label class="check-item"><input type="checkbox" data-module="orcamento"><span>Duplicidades eliminadas</span></label></div>
+        </section>
+
+        <section class="panel full evidence-panel">
+          <h3>📎 Evidências do treinamento</h3>
+          <p>Anexe prints, documentos ou observações que comprovem a configuração.</p>
+          <div class="evidence-row">
+            <input type="file" multiple onchange="showFiles(this,'files-orcamento')">
+            <textarea id="notes-orcamento" placeholder="Registre observações, erros encontrados e ações necessárias..."></textarea>
+          </div>
+          <div class="file-list" id="files-orcamento"></div>
+        </section>
+
+        <div class="detail-footer">
+          <button class="ghost" onclick="closeModule()">Voltar à trilha</button>
+          <button class="primary" onclick="completeFromModal('orcamento')">Marcar como concluído</button>
+        </div>
+      </div>
+    </template>
+    
+    <template id="tpl-responsaveis">
+      <div class="module-detail">
+        <div class="detail-banner">
+          <div class="detail-icon">🦺</div>
+          <div>
+            <span class="module-number">TREINAMENTO PREVISION</span>
+            <h2>Responsáveis e recursos</h2>
+            <p>Associe responsáveis, equipes, empresas e recursos às atividades do planejamento.</p>
+          </div>
+          <div class="detail-meta"><b>20 min</b><span>Intermediário</span></div>
+        </div>
+
+        <div class="path-box"><span>CAMINHO DE TELA</span><strong>Cronograma → Funcionalidades → Responsáveis / Recursos</strong></div>
+
+        <div class="detail-grid">
+          <section class="panel">
+            <h3>🎯 Objetivo</h3>
+            <p>Definir claramente quem executa, acompanha, inspeciona e libera cada etapa.</p>
+          </section>
+          <section class="panel video-panel">
+            <h3>🎬 Vídeo do treinamento</h3>
+            <div class="video-placeholder">
+              <div class="play-button">▶</div>
+              <p>Adicione aqui o vídeo oficial deste processo.</p>
+              <small>Edite o campo <code>videoMap</code> no JavaScript.</small>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel full">
+          <h3>Passo a passo</h3>
+          <div class="steps-list"><div class="step-item"><div class="step-num">1</div><div><h4>Abra Responsáveis</h4><p>No menu de funcionalidades, acesse Responsáveis.</p></div></div><div class="step-item"><div class="step-num">2</div><div><h4>Cadastre as pessoas</h4><p>Inclua engenheiro, mestre, encarregado, planejamento e qualidade.</p></div></div><div class="step-item"><div class="step-num">3</div><div><h4>Cadastre empresas</h4><p>Adicione empreiteiras e fornecedores envolvidos na execução.</p></div></div><div class="step-item"><div class="step-num">4</div><div><h4>Vincule aos pacotes</h4><p>Associe cada responsável aos pacotes ou atividades.</p></div></div><div class="step-item"><div class="step-num">5</div><div><h4>Configure recursos</h4><p>Quando disponível, cadastre equipe, equipamento e capacidade.</p></div></div><div class="step-item"><div class="step-num">6</div><div><h4>Revise sobrecargas</h4><p>Verifique conflitos de recursos entre frentes simultâneas.</p></div></div></div>
+        </section>
+
+        <div class="attention"><b>⚠ Atenção:</b> Toda atividade crítica deve ter um responsável interno e, quando terceirizada, um executor claramente identificado.</div>
+
+        <section class="panel full">
+          <div class="panel-head">
+            <div><h3>Checklist de validação</h3><p>Marque os itens durante a execução na base de teste.</p></div>
+            <button class="ghost small" onclick="resetChecklist('responsaveis')">Limpar</button>
+          </div>
+          <div class="check-grid"><label class="check-item"><input type="checkbox" data-module="responsaveis"><span>Responsáveis cadastrados</span></label><label class="check-item"><input type="checkbox" data-module="responsaveis"><span>Empresas identificadas</span></label><label class="check-item"><input type="checkbox" data-module="responsaveis"><span>Pacotes vinculados</span></label><label class="check-item"><input type="checkbox" data-module="responsaveis"><span>Recursos revisados</span></label></div>
+        </section>
+
+        <section class="panel full evidence-panel">
+          <h3>📎 Evidências do treinamento</h3>
+          <p>Anexe prints, documentos ou observações que comprovem a configuração.</p>
+          <div class="evidence-row">
+            <input type="file" multiple onchange="showFiles(this,'files-responsaveis')">
+            <textarea id="notes-responsaveis" placeholder="Registre observações, erros encontrados e ações necessárias..."></textarea>
+          </div>
+          <div class="file-list" id="files-responsaveis"></div>
+        </section>
+
+        <div class="detail-footer">
+          <button class="ghost" onclick="closeModule()">Voltar à trilha</button>
+          <button class="primary" onclick="completeFromModal('responsaveis')">Marcar como concluído</button>
+        </div>
+      </div>
+    </template>
+    
+    <template id="tpl-restricoes">
+      <div class="module-detail">
+        <div class="detail-banner">
+          <div class="detail-icon">⚠️</div>
+          <div>
+            <span class="module-number">TREINAMENTO PREVISION</span>
+            <h2>Gestão de restrições</h2>
+            <p>Registre impedimentos, responsáveis, prazo de remoção e impacto no cronograma.</p>
+          </div>
+          <div class="detail-meta"><b>25 min</b><span>Essencial</span></div>
+        </div>
+
+        <div class="path-box"><span>CAMINHO DE TELA</span><strong>Menu lateral → Restrições</strong></div>
+
+        <div class="detail-grid">
+          <section class="panel">
+            <h3>🎯 Objetivo</h3>
+            <p>Evitar que atividades iniciem sem projeto, material, contrato, mão de obra ou liberação.</p>
+          </section>
+          <section class="panel video-panel">
+            <h3>🎬 Vídeo do treinamento</h3>
+            <div class="video-placeholder">
+              <div class="play-button">▶</div>
+              <p>Adicione aqui o vídeo oficial deste processo.</p>
+              <small>Edite o campo <code>videoMap</code> no JavaScript.</small>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel full">
+          <h3>Passo a passo</h3>
+          <div class="steps-list"><div class="step-item"><div class="step-num">1</div><div><h4>Acesse Restrições</h4><p>Abra o módulo no menu lateral.</p></div></div><div class="step-item"><div class="step-num">2</div><div><h4>Crie a restrição</h4><p>Clique em Adicionar restrição.</p></div></div><div class="step-item"><div class="step-num">3</div><div><h4>Classifique o tipo</h4><p>Escolha projeto, material, mão de obra, equipamento, contrato, qualidade ou segurança.</p></div></div><div class="step-item"><div class="step-num">4</div><div><h4>Vincule à atividade</h4><p>Selecione o serviço e lote impactados.</p></div></div><div class="step-item"><div class="step-num">5</div><div><h4>Defina responsável e prazo</h4><p>Informe quem removerá a restrição e até quando.</p></div></div><div class="step-item"><div class="step-num">6</div><div><h4>Atualize semanalmente</h4><p>Registre ações, evidências e mudança de status.</p></div></div></div>
+        </section>
+
+        <div class="attention"><b>⚠ Atenção:</b> Uma restrição sem atividade, responsável e prazo não gera ação gerencial efetiva.</div>
+
+        <section class="panel full">
+          <div class="panel-head">
+            <div><h3>Checklist de validação</h3><p>Marque os itens durante a execução na base de teste.</p></div>
+            <button class="ghost small" onclick="resetChecklist('restricoes')">Limpar</button>
+          </div>
+          <div class="check-grid"><label class="check-item"><input type="checkbox" data-module="restricoes"><span>Tipo definido</span></label><label class="check-item"><input type="checkbox" data-module="restricoes"><span>Atividade vinculada</span></label><label class="check-item"><input type="checkbox" data-module="restricoes"><span>Responsável definido</span></label><label class="check-item"><input type="checkbox" data-module="restricoes"><span>Prazo definido</span></label><label class="check-item"><input type="checkbox" data-module="restricoes"><span>Status atualizado</span></label></div>
+        </section>
+
+        <section class="panel full evidence-panel">
+          <h3>📎 Evidências do treinamento</h3>
+          <p>Anexe prints, documentos ou observações que comprovem a configuração.</p>
+          <div class="evidence-row">
+            <input type="file" multiple onchange="showFiles(this,'files-restricoes')">
+            <textarea id="notes-restricoes" placeholder="Registre observações, erros encontrados e ações necessárias..."></textarea>
+          </div>
+          <div class="file-list" id="files-restricoes"></div>
+        </section>
+
+        <div class="detail-footer">
+          <button class="ghost" onclick="closeModule()">Voltar à trilha</button>
+          <button class="primary" onclick="completeFromModal('restricoes')">Marcar como concluído</button>
+        </div>
+      </div>
+    </template>
+    
+    <template id="tpl-fvs">
+      <div class="module-detail">
+        <div class="detail-banner">
+          <div class="detail-icon">✅</div>
+          <div>
+            <span class="module-number">TREINAMENTO PREVISION</span>
+            <h2>Integração Mobuss e FVS</h2>
+            <p>Integre as obras, sincronize os serviços e crie o vínculo da FVS no momento da inspeção no Mobuss.</p>
+          </div>
+          <div class="detail-meta"><b>40 min</b><span>Avançado</span></div>
+        </div>
+
+        <div class="path-box"><span>CAMINHO DE TELA</span><strong>Prevision: Configurações → Integrações → Qualidade → Mobuss</strong></div>
+
+        <div class="detail-grid">
+          <section class="panel">
+            <h3>🎯 Objetivo</h3>
+            <p>Conectar planejamento e qualidade para liberar medições com rastreabilidade.</p>
+          </section>
+          <section class="panel video-panel">
+            <h3>🎬 Vídeo do treinamento</h3>
+            <div class="video-placeholder">
+              <div class="play-button">▶</div>
+              <p>Adicione aqui o vídeo oficial deste processo.</p>
+              <small>Edite o campo <code>videoMap</code> no JavaScript.</small>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel full">
+          <h3>Passo a passo</h3>
+          <div class="steps-list"><div class="step-item"><div class="step-num">1</div><div><h4>Prepare os dois sistemas</h4><p>A obra deve existir no Prevision e no Mobuss, com cronograma e serviços padronizados.</p></div></div><div class="step-item"><div class="step-num">2</div><div><h4>Configure o Prevision</h4><p>Acesse Integrações, informe o token, selecione o projeto e registre o identificador.</p></div></div><div class="step-item"><div class="step-num">3</div><div><h4>Configure o Mobuss</h4><p>Em Obras → Gestão → Informações gerais, informe o identificador do Prevision.</p></div></div><div class="step-item"><div class="step-num">4</div><div><h4>Prepare o formulário</h4><p>No Mobuss, habilite Avaliados → Serviço e Permite informar serviço.</p></div></div><div class="step-item"><div class="step-num">5</div><div><h4>Crie a FVS</h4><p>Na nova inspeção, selecione obra, local, formulário e o serviço sincronizado.</p></div></div><div class="step-item"><div class="step-num">6</div><div><h4>Valide o retorno</h4><p>Conclua a ficha e consulte o resultado na Qualidade ou na Medição do Prevision.</p></div></div></div>
+        </section>
+
+        <div class="attention"><b>⚠ Atenção:</b> A FVS é criada no Mobuss. O Prevision fornece o serviço do planejamento e apresenta a informação de qualidade vinculada.</div>
+
+        <section class="panel full">
+          <div class="panel-head">
+            <div><h3>Checklist de validação</h3><p>Marque os itens durante a execução na base de teste.</p></div>
+            <button class="ghost small" onclick="resetChecklist('fvs')">Limpar</button>
+          </div>
+          <div class="check-grid"><label class="check-item"><input type="checkbox" data-module="fvs"><span>Token configurado</span></label><label class="check-item"><input type="checkbox" data-module="fvs"><span>Identificador correto</span></label><label class="check-item"><input type="checkbox" data-module="fvs"><span>Serviços sincronizados</span></label><label class="check-item"><input type="checkbox" data-module="fvs"><span>FVS concluída</span></label><label class="check-item"><input type="checkbox" data-module="fvs"><span>Resultado visível</span></label></div>
+        </section>
+
+        <section class="panel full evidence-panel">
+          <h3>📎 Evidências do treinamento</h3>
+          <p>Anexe prints, documentos ou observações que comprovem a configuração.</p>
+          <div class="evidence-row">
+            <input type="file" multiple onchange="showFiles(this,'files-fvs')">
+            <textarea id="notes-fvs" placeholder="Registre observações, erros encontrados e ações necessárias..."></textarea>
+          </div>
+          <div class="file-list" id="files-fvs"></div>
+        </section>
+
+        <div class="detail-footer">
+          <button class="ghost" onclick="closeModule()">Voltar à trilha</button>
+          <button class="primary" onclick="completeFromModal('fvs')">Marcar como concluído</button>
+        </div>
+      </div>
+    </template>
+    
+    <template id="tpl-contratos">
+      <div class="module-detail">
+        <div class="detail-banner">
+          <div class="detail-icon">📑</div>
+          <div>
+            <span class="module-number">TREINAMENTO PREVISION</span>
+            <h2>Gestão de contratos</h2>
+            <p>Cadastre fornecedor, vigência, escopo, itens, quantidades, valores e vínculos com o planejamento.</p>
+          </div>
+          <div class="detail-meta"><b>40 min</b><span>Avançado</span></div>
+        </div>
+
+        <div class="path-box"><span>CAMINHO DE TELA</span><strong>Selecionar projeto → Gestão de Contratos</strong></div>
+
+        <div class="detail-grid">
+          <section class="panel">
+            <h3>🎯 Objetivo</h3>
+            <p>Controlar escopo, saldo e medição dos serviços contratados.</p>
+          </section>
+          <section class="panel video-panel">
+            <h3>🎬 Vídeo do treinamento</h3>
+            <div class="video-placeholder">
+              <div class="play-button">▶</div>
+              <p>Adicione aqui o vídeo oficial deste processo.</p>
+              <small>Edite o campo <code>videoMap</code> no JavaScript.</small>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel full">
+          <h3>Passo a passo</h3>
+          <div class="steps-list"><div class="step-item"><div class="step-num">1</div><div><h4>Prepare os dados</h4><p>Reúna fornecedor, CNPJ, número, objeto, valor, vigência, retenções e documentos.</p></div></div><div class="step-item"><div class="step-num">2</div><div><h4>Crie o contrato</h4><p>Clique em Novo contrato ou no botão +.</p></div></div><div class="step-item"><div class="step-num">3</div><div><h4>Preencha as condições</h4><p>Informe valor, datas, retenções, adiantamentos e forma de medição.</p></div></div><div class="step-item"><div class="step-num">4</div><div><h4>Cadastre o escopo</h4><p>Inclua serviços, unidades, quantidades e preços unitários.</p></div></div><div class="step-item"><div class="step-num">5</div><div><h4>Vincule ao planejamento</h4><p>Associe os itens aos pacotes, serviços e lotes.</p></div></div><div class="step-item"><div class="step-num">6</div><div><h4>Anexe e valide</h4><p>Inclua documentos e confira o total contratual.</p></div></div></div>
+        </section>
+
+        <div class="attention"><b>⚠ Atenção:</b> A soma dos itens deve conferir com o valor do contrato e o serviço não pode ser duplicado em escopos incompatíveis.</div>
+
+        <section class="panel full">
+          <div class="panel-head">
+            <div><h3>Checklist de validação</h3><p>Marque os itens durante a execução na base de teste.</p></div>
+            <button class="ghost small" onclick="resetChecklist('contratos')">Limpar</button>
+          </div>
+          <div class="check-grid"><label class="check-item"><input type="checkbox" data-module="contratos"><span>Fornecedor correto</span></label><label class="check-item"><input type="checkbox" data-module="contratos"><span>Valor conferido</span></label><label class="check-item"><input type="checkbox" data-module="contratos"><span>Serviços vinculados</span></label><label class="check-item"><input type="checkbox" data-module="contratos"><span>Retenções cadastradas</span></label><label class="check-item"><input type="checkbox" data-module="contratos"><span>Documentos anexados</span></label></div>
+        </section>
+
+        <section class="panel full evidence-panel">
+          <h3>📎 Evidências do treinamento</h3>
+          <p>Anexe prints, documentos ou observações que comprovem a configuração.</p>
+          <div class="evidence-row">
+            <input type="file" multiple onchange="showFiles(this,'files-contratos')">
+            <textarea id="notes-contratos" placeholder="Registre observações, erros encontrados e ações necessárias..."></textarea>
+          </div>
+          <div class="file-list" id="files-contratos"></div>
+        </section>
+
+        <div class="detail-footer">
+          <button class="ghost" onclick="closeModule()">Voltar à trilha</button>
+          <button class="primary" onclick="completeFromModal('contratos')">Marcar como concluído</button>
+        </div>
+      </div>
+    </template>
+    
+    <template id="tpl-medicoes">
+      <div class="module-detail">
+        <div class="detail-banner">
+          <div class="detail-icon">📏</div>
+          <div>
+            <span class="module-number">TREINAMENTO PREVISION</span>
+            <h2>Medições físicas e contratuais</h2>
+            <p>Atualize o avanço da obra e, quando aplicável, meça os serviços contratados com base em quantidade e qualidade.</p>
+          </div>
+          <div class="detail-meta"><b>45 min</b><span>Avançado</span></div>
+        </div>
+
+        <div class="path-box"><span>CAMINHO DE TELA</span><strong>Menu lateral → Medições → Nova medição</strong></div>
+
+        <div class="detail-grid">
+          <section class="panel">
+            <h3>🎯 Objetivo</h3>
+            <p>Registrar avanço real, datas, evidências, qualidade e valores de forma coerente.</p>
+          </section>
+          <section class="panel video-panel">
+            <h3>🎬 Vídeo do treinamento</h3>
+            <div class="video-placeholder">
+              <div class="play-button">▶</div>
+              <p>Adicione aqui o vídeo oficial deste processo.</p>
+              <small>Edite o campo <code>videoMap</code> no JavaScript.</small>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel full">
+          <h3>Passo a passo</h3>
+          <div class="steps-list"><div class="step-item"><div class="step-num">1</div><div><h4>Abra Nova medição</h4><p>Selecione a obra e acesse Medições.</p></div></div><div class="step-item"><div class="step-num">2</div><div><h4>Defina a referência</h4><p>Informe data e período da medição.</p></div></div><div class="step-item"><div class="step-num">3</div><div><h4>Atualize o avanço</h4><p>Localize as atividades e informe percentual ou quantidade executada.</p></div></div><div class="step-item"><div class="step-num">4</div><div><h4>Registre datas reais</h4><p>Informe início e término real quando aplicável.</p></div></div><div class="step-item"><div class="step-num">5</div><div><h4>Valide a qualidade</h4><p>Confira FVS, não conformidades e liberação do serviço.</p></div></div><div class="step-item"><div class="step-num">6</div><div><h4>Feche e salve</h4><p>Revise observações, evidências e impactos antes de concluir.</p></div></div></div>
+        </section>
+
+        <div class="attention"><b>⚠ Atenção:</b> Medição do cronograma atualiza avanço físico. Medição contratual apura o valor devido ao fornecedor; ambas devem usar a mesma referência de serviço.</div>
+
+        <section class="panel full">
+          <div class="panel-head">
+            <div><h3>Checklist de validação</h3><p>Marque os itens durante a execução na base de teste.</p></div>
+            <button class="ghost small" onclick="resetChecklist('medicoes')">Limpar</button>
+          </div>
+          <div class="check-grid"><label class="check-item"><input type="checkbox" data-module="medicoes"><span>Período correto</span></label><label class="check-item"><input type="checkbox" data-module="medicoes"><span>Avanço validado</span></label><label class="check-item"><input type="checkbox" data-module="medicoes"><span>Datas reais preenchidas</span></label><label class="check-item"><input type="checkbox" data-module="medicoes"><span>FVS conferida</span></label><label class="check-item"><input type="checkbox" data-module="medicoes"><span>Saldo contratual correto</span></label></div>
+        </section>
+
+        <section class="panel full evidence-panel">
+          <h3>📎 Evidências do treinamento</h3>
+          <p>Anexe prints, documentos ou observações que comprovem a configuração.</p>
+          <div class="evidence-row">
+            <input type="file" multiple onchange="showFiles(this,'files-medicoes')">
+            <textarea id="notes-medicoes" placeholder="Registre observações, erros encontrados e ações necessárias..."></textarea>
+          </div>
+          <div class="file-list" id="files-medicoes"></div>
+        </section>
+
+        <div class="detail-footer">
+          <button class="ghost" onclick="closeModule()">Voltar à trilha</button>
+          <button class="primary" onclick="completeFromModal('medicoes')">Marcar como concluído</button>
+        </div>
+      </div>
+    </template>
+    
+    <template id="tpl-custos">
+      <div class="module-detail">
+        <div class="detail-banner">
+          <div class="detail-icon">📈</div>
+          <div>
+            <span class="module-number">TREINAMENTO PREVISION</span>
+            <h2>Gestão de custos</h2>
+            <p>Acompanhe orçamento, comprometido, realizado, projeção final e desvios da obra.</p>
+          </div>
+          <div class="detail-meta"><b>30 min</b><span>Avançado</span></div>
+        </div>
+
+        <div class="path-box"><span>CAMINHO DE TELA</span><strong>Home → Gestão de Custos</strong></div>
+
+        <div class="detail-grid">
+          <section class="panel">
+            <h3>🎯 Objetivo</h3>
+            <p>Integrar custo e planejamento para antecipar desvios financeiros.</p>
+          </section>
+          <section class="panel video-panel">
+            <h3>🎬 Vídeo do treinamento</h3>
+            <div class="video-placeholder">
+              <div class="play-button">▶</div>
+              <p>Adicione aqui o vídeo oficial deste processo.</p>
+              <small>Edite o campo <code>videoMap</code> no JavaScript.</small>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel full">
+          <h3>Passo a passo</h3>
+          <div class="steps-list"><div class="step-item"><div class="step-num">1</div><div><h4>Acesse o módulo</h4><p>Abra Gestão de Custos na tela inicial.</p></div></div><div class="step-item"><div class="step-num">2</div><div><h4>Selecione a obra</h4><p>Valide empresa, obra e centro de custo.</p></div></div><div class="step-item"><div class="step-num">3</div><div><h4>Confira o orçamento</h4><p>Compare a estrutura integrada com o orçamento oficial.</p></div></div><div class="step-item"><div class="step-num">4</div><div><h4>Analise comprometido e realizado</h4><p>Valide contratos, pedidos, notas e apropriações.</p></div></div><div class="step-item"><div class="step-num">5</div><div><h4>Revise a projeção final</h4><p>Avalie realizado mais estimativa restante.</p></div></div><div class="step-item"><div class="step-num">6</div><div><h4>Trate os desvios</h4><p>Registre justificativa, ação e responsável.</p></div></div></div>
+        </section>
+
+        <div class="attention"><b>⚠ Atenção:</b> A disponibilidade e os dados dependem da integração contratada, especialmente com o Sienge.</div>
+
+        <section class="panel full">
+          <div class="panel-head">
+            <div><h3>Checklist de validação</h3><p>Marque os itens durante a execução na base de teste.</p></div>
+            <button class="ghost small" onclick="resetChecklist('custos')">Limpar</button>
+          </div>
+          <div class="check-grid"><label class="check-item"><input type="checkbox" data-module="custos"><span>Obra integrada</span></label><label class="check-item"><input type="checkbox" data-module="custos"><span>Orçamento validado</span></label><label class="check-item"><input type="checkbox" data-module="custos"><span>Custos sem duplicidade</span></label><label class="check-item"><input type="checkbox" data-module="custos"><span>Projeção revisada</span></label><label class="check-item"><input type="checkbox" data-module="custos"><span>Desvios tratados</span></label></div>
+        </section>
+
+        <section class="panel full evidence-panel">
+          <h3>📎 Evidências do treinamento</h3>
+          <p>Anexe prints, documentos ou observações que comprovem a configuração.</p>
+          <div class="evidence-row">
+            <input type="file" multiple onchange="showFiles(this,'files-custos')">
+            <textarea id="notes-custos" placeholder="Registre observações, erros encontrados e ações necessárias..."></textarea>
+          </div>
+          <div class="file-list" id="files-custos"></div>
+        </section>
+
+        <div class="detail-footer">
+          <button class="ghost" onclick="closeModule()">Voltar à trilha</button>
+          <button class="primary" onclick="completeFromModal('custos')">Marcar como concluído</button>
+        </div>
+      </div>
+    </template>
+    
+    <template id="tpl-dashboards">
+      <div class="module-detail">
+        <div class="detail-banner">
+          <div class="detail-icon">📊</div>
+          <div>
+            <span class="module-number">TREINAMENTO PREVISION</span>
+            <h2>Dashboards e rotina de gestão</h2>
+            <p>Monitore prazo, avanço, produtividade, restrições, qualidade, contratos e custos.</p>
+          </div>
+          <div class="detail-meta"><b>25 min</b><span>Gestão</span></div>
+        </div>
+
+        <div class="path-box"><span>CAMINHO DE TELA</span><strong>Menu lateral → Dashboard</strong></div>
+
+        <div class="detail-grid">
+          <section class="panel">
+            <h3>🎯 Objetivo</h3>
+            <p>Transformar os dados da operação em decisões semanais e mensais.</p>
+          </section>
+          <section class="panel video-panel">
+            <h3>🎬 Vídeo do treinamento</h3>
+            <div class="video-placeholder">
+              <div class="play-button">▶</div>
+              <p>Adicione aqui o vídeo oficial deste processo.</p>
+              <small>Edite o campo <code>videoMap</code> no JavaScript.</small>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel full">
+          <h3>Passo a passo</h3>
+          <div class="steps-list"><div class="step-item"><div class="step-num">1</div><div><h4>Abra os painéis</h4><p>Acesse Dashboard e selecione a visão desejada.</p></div></div><div class="step-item"><div class="step-num">2</div><div><h4>Analise prazo</h4><p>Compare avanço previsto, realizado e prazo final.</p></div></div><div class="step-item"><div class="step-num">3</div><div><h4>Analise produção</h4><p>Verifique ritmo, produtividade, PPC e atividades atrasadas.</p></div></div><div class="step-item"><div class="step-num">4</div><div><h4>Analise qualidade</h4><p>Acompanhe FVS, reprovações e reincidências.</p></div></div><div class="step-item"><div class="step-num">5</div><div><h4>Analise custos e contratos</h4><p>Compare orçamento, projeção, contratado e medido.</p></div></div><div class="step-item"><div class="step-num">6</div><div><h4>Defina ações</h4><p>Registre plano, responsável e prazo para cada desvio.</p></div></div></div>
+        </section>
+
+        <div class="attention"><b>⚠ Atenção:</b> Dashboard sem rotina de atualização e plano de ação é apenas visualização; defina responsáveis e frequência.</div>
+
+        <section class="panel full">
+          <div class="panel-head">
+            <div><h3>Checklist de validação</h3><p>Marque os itens durante a execução na base de teste.</p></div>
+            <button class="ghost small" onclick="resetChecklist('dashboards')">Limpar</button>
+          </div>
+          <div class="check-grid"><label class="check-item"><input type="checkbox" data-module="dashboards"><span>Indicadores atualizados</span></label><label class="check-item"><input type="checkbox" data-module="dashboards"><span>Desvios identificados</span></label><label class="check-item"><input type="checkbox" data-module="dashboards"><span>Ações registradas</span></label><label class="check-item"><input type="checkbox" data-module="dashboards"><span>Responsáveis definidos</span></label></div>
+        </section>
+
+        <section class="panel full evidence-panel">
+          <h3>📎 Evidências do treinamento</h3>
+          <p>Anexe prints, documentos ou observações que comprovem a configuração.</p>
+          <div class="evidence-row">
+            <input type="file" multiple onchange="showFiles(this,'files-dashboards')">
+            <textarea id="notes-dashboards" placeholder="Registre observações, erros encontrados e ações necessárias..."></textarea>
+          </div>
+          <div class="file-list" id="files-dashboards"></div>
+        </section>
+
+        <div class="detail-footer">
+          <button class="ghost" onclick="closeModule()">Voltar à trilha</button>
+          <button class="primary" onclick="completeFromModal('dashboards')">Marcar como concluído</button>
+        </div>
+      </div>
+    </template>
+    
+
+<script>
+const modules = ["estrutura", "projeto", "usuarios", "calendario", "lotes", "macrofluxo", "cronograma", "orcamento", "responsaveis", "restricoes", "fvs", "contratos", "medicoes", "custos", "dashboards"];
+let activeFilter='todos';
+const videoMap = {
+  // Exemplo: projeto: "https://www.youtube.com/embed/ID_DO_VIDEO"
+};
+
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+
+function getProgress(){
+  try{return JSON.parse(localStorage.getItem('previsionTrainingProgress')||'{}')}catch(e){return {}}
+}
+function saveProgress(p){localStorage.setItem('previsionTrainingProgress',JSON.stringify(p));updateProgress()}
+function toggleComplete(id){
+  const p=getProgress();p[id]=!p[id];saveProgress(p);showToast(p[id]?'Módulo concluído.':'Conclusão removida.');
+}
+function completeFromModal(id){const p=getProgress();p[id]=true;saveProgress(p);closeModule();showToast('Módulo concluído com sucesso.')}
+function updateProgress(){
+  const p=getProgress();let done=0;
+  modules.forEach(id=>{
+    const el=document.getElementById('status-'+id);
+    if(p[id]){done++;el.textContent='Concluído';el.classList.add('done')}else{el.textContent='Não iniciado';el.classList.remove('done')}
+  });
+  const percent=Math.round(done/modules.length*100);
+  document.getElementById('completedCount').textContent=done;
+  document.getElementById('mainPercent').textContent=percent+'%';
+  document.getElementById('sidePercent').textContent=percent+'%';
+  document.getElementById('sideBar').style.width=percent+'%';
+}
+function resetAll(){
+  if(confirm('Deseja apagar todo o progresso e os checklists desta trilha?')){
+    localStorage.removeItem('previsionTrainingProgress');
+    localStorage.removeItem('previsionChecklist');
+    document.querySelectorAll('.check-item input').forEach(i=>i.checked=false);
+    updateProgress();showToast('Progresso reiniciado.');
+  }
+}
+function openModule(id){
+  const tpl=document.getElementById('tpl-'+id);
+  const content=document.getElementById('modalContent');
+  content.innerHTML='';
+  content.appendChild(tpl.content.cloneNode(true));
+  restoreChecklist();
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModule(){document.getElementById('modal').classList.remove('open');document.body.style.overflow=''}
+function resetChecklist(id){
+  document.querySelectorAll('input[data-module="'+id+'"]').forEach(i=>i.checked=false);
+  saveChecklist();showToast('Checklist limpo.');
+}
+function saveChecklist(){
+  const state={};
+  document.querySelectorAll('.check-item input').forEach(i=>state[i.dataset.module+'|'+i.nextElementSibling.textContent]=i.checked);
+  localStorage.setItem('previsionChecklist',JSON.stringify(state));
+}
+function restoreChecklist(){
+  let s={};try{s=JSON.parse(localStorage.getItem('previsionChecklist')||'{}')}catch(e){}
+  document.querySelectorAll('.check-item input').forEach(i=>{
+    const key=i.dataset.module+'|'+i.nextElementSibling.textContent;i.checked=!!s[key];
+    i.addEventListener('change',saveChecklist);
+  });
+}
+function showFiles(input,target){
+  const box=document.getElementById(target);
+  box.innerHTML=[...input.files].map(f=>'📎 '+f.name).join('<br>');
+}
+function filterCourses(filter,btn){
+  activeFilter=filter;
+  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  applyFilters();
+}
+function presetFilter(filter){
+  activeFilter=filter;
+  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.toggle('active',c.dataset.filter===filter));
+  setTimeout(applyFilters,50);
+}
+function applyFilters(){
+  const q=document.getElementById('search').value.toLowerCase().trim();
+  document.querySelectorAll('.course-card[data-category]').forEach(card=>{
+    const categoryOk=activeFilter==='todos'||card.dataset.category===activeFilter;
+    const searchOk=!q||card.dataset.search.includes(q);
+    card.style.display=categoryOk&&searchOk?'block':'none';
+  });
+}
+function scrollToModule(index){
+  document.getElementById('treinamentos').scrollIntoView({behavior:'smooth'});
+  const cards=[...document.querySelectorAll('.course-card[data-category]')];
+  if(cards[index]){cards[index].animate([{transform:'scale(1)'},{transform:'scale(1.025)'},{transform:'scale(1)'}],{duration:700})}
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModule()});
+document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('sidebar').classList.remove('open')));
+updateProgress();
+</script>
+</body>
+</html>
